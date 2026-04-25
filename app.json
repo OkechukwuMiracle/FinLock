@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "FinLock",
-    "slug": "FinLock",
+    "slug": "finlock",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,21 +10,49 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#00327D"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "FinLock uses your camera for biometric liveness verification to secure your financial data.",
+        "NSFaceIDUsageDescription": "FinLock uses Face ID to authenticate access to your financial dashboard."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#00327D"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "permissions": [
+        "CAMERA",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.finlock.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "./plugins/withAndroidMinSdk",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "FinLock uses your camera for biometric liveness verification."
+        }
+      ],
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9822861e-93a4-44a5-880e-14026ca2cb4e"
+      }
+    },
+    "owner": "miracle_15"
   }
 }
